@@ -1,3 +1,5 @@
+# Installation
+
 The cardano-db-sync node connects to a locally running cardano-node (ie one connected to other nodes in the Cardano network over the internet with TCP/IP) using a Unix domain socket, retrieves blocks and stores parts of each block in a local PostgreSQL database. The database does not store things like cryptographic signatures but does store enough information to follow the chain of blocks and look at the transactions within blocks.
 
 
@@ -32,7 +34,57 @@ The Cardano database is called `cexplorer` (for Cardano Ecplorer) so to enter in
 ```bash
 $ psql cexplorer
 ```
+If there isn't any `cexplorer` you should be able to use a default `psql postgress`
+
 to list available databases do:
 ```postgress
 postgres=# \l
 ```
+
+<br>
+
+# [`psql`](https://youtu.be/qw--VYLpxG4)
+
+All commands once inside psql start with `\`, type `\?` for a list of commands.
+
+<br>
+
+### How to Connect to Databases
+
+The previous was just a CLI to list all databases in postgress, but to actually play with a database you have to connect to it.
+
+`psql --help` to see a list of the command options with the Connection options too.
+
+```bash
+psql -h localhost -p 5432 -U bswan cexplorer
+```
+
+but a better alternative way to connect is the following:
+```bash
+$ psql cexplorer
+cexplorer=# \l
+cexplorer=# \c cexplorer
+```
+to describe the structure (list of Tables) of the connected database:
+```
+cexplorer=# \d
+```
+to see all the table columns
+```
+cexplorer=# \d tableName
+```
+<br>
+
+### Queries
+```
+SELECT * FROM tableName;
+SELECT slot_no FROM block;
+SELECT slot_no, slot_leader FROM block;
+```
+
+
+
+
+
+
+
