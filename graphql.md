@@ -88,6 +88,15 @@ SELECT slot_no, slot_leader FROM block;
 Proceed to [install cardano-graph-ql and Hasura](https://github.com/input-output-hk/cardano-graphql/wiki/Nix).
 If the commands to start the servers don't work make sure that you are using the right psql password, which you can change by `cexplorer#= \password`
 
+You had to install `cardano-db-sync-extended` by running:
+```
+nix-build -A cardano-db-sync-extended -o db-sync-node
+PGPASSFILE=config/pgpass db-sync-node/bin/cardano-db-sync-extended \
+    --config config/mainnet-config.yaml \
+    --socket-path ../cardano-node/state-node-mainnet/node.socket \
+    --schema-dir schema/
+```
+But in the end Hasura wasn't working so you gave up and decided to go direct from pstgresSQL database and try connect that to rails as database.
 
 
 
