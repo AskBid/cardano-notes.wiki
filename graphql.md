@@ -81,7 +81,12 @@ SELECT * FROM tableName;
 SELECT slot_no FROM block;
 SELECT slot_no, slot_leader FROM block;
 ```
+<br> 
 
+# Install graphql
+
+Proceed to [install cardano-graph-ql and Hasura](https://github.com/input-output-hk/cardano-graphql/wiki/Nix).
+If the commands to start the servers don't work make sure that you are using the right psql password, which you can change by `cexplorer#= \password`
 
 
 
