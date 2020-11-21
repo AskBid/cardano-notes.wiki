@@ -24,8 +24,11 @@ PGPASSFILE=config/pgpass db-sync-node/bin/cardano-db-sync \
     --config config/mainnet-config.yaml \
     --socket-path ../cardano-node/state-node-mainnet/node.socket \
     --schema-dir schema/
+    --state-dir FILEPATH
 ```
-`PGPASSFILE` is just an environment vairable to indicate where pgpass is
+`PGPASSFILE` is just an environment variable to indicate where pgpass is
+for state dir create a folder and declare it in the command above
+
 
 once you do that you may incur in this:
 ```bash
