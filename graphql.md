@@ -19,8 +19,8 @@ cd cardano-db-sync
 git fetch --all --tags
 git checkout tags/5.0.3
 nix-build -A cardano-db-sync -o db-sync-node
-PGPASSFILE=config/pgpass-mainnet scripts/postgresql-setup.sh --createdb
-PGPASSFILE=config/pgpass-mainnet db-sync-node/bin/cardano-db-sync \
+PGPASSFILE=config/pgpass scripts/postgresql-setup.sh --createdb
+PGPASSFILE=config/pgpass db-sync-node/bin/cardano-db-sync \
     --config config/mainnet-config.yaml \
     --socket-path ../cardano-node/state-node-mainnet/node.socket \
     --schema-dir schema/
