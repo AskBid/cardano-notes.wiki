@@ -101,6 +101,43 @@ PGPASSFILE=config/pgpass db-sync-node/bin/cardano-db-sync-extended \
 ```
 But in the end Hasura wasn't working so you gave up and decided to go direct from pstgresSQL database and try connect that to rails as database.
 
+<br>
+
+### Troubleshooting
+
+```
+$ ss -tln | grep :5432
+LISTEN  0        244            127.0.0.1:5432           0.0.0.0:* 
+```
+
+big learning was made while trying to connect to the postgres database from another remote machine you figured that the port that was forwarded and open in the firewall was still resulting closed.
+This happens because hte port not only needs to be open but also there must be something listening to it. 
+As you can see in the command above to understand if a port is open if the program is listening locally, or remotely, 
+ 127.0.01 indicates the local machine, while 0.0.0.0 indicates any remote IP.
+In this trouble shooting in paricular you had to change this linei n `postgresql.conf` in `/etc/postgresql/12/main/`
+```
+# from this
+listen_addresses = '*' 
+# to
+listen_addresses = '0.0.0.0' 
+```
+and you had to comment the 127.0.0.1 here (/etc/postgresql/12/main/pg_hba.conf):
+```
+# TYPE   DATABASE      USER        ADDRESS        METHOD
+host        all        all        0.0.0.0/0        md5
+
+local   all             postgres                                peer
+# ...
+# ...
+# TYPE  DATABASE        USER            ADDRESS                 METHOD
+
+# "local" is for Unix domain socket connections only
+local   all             all                                     peer
+# IPv4 local connections:
+#host    all             all             127.0.0.1/32            md5
+```
+
+
 
 
 
