@@ -12,6 +12,11 @@ nix-build -A scripts.mainnet.node -o mainnet-node-local
 ```
 
 ### Set up and run the db-sync node
+```
+git fetch --all --tags
+git checkout tags/5.0.3
+```
+
 ```bash
 git clone https://github.com/input-output-hk/cardano-db-sync
 cd cardano-db-sync
