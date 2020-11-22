@@ -1,0 +1,1 @@
+rewards will show you all the rewards ever gathered from a certain stake_address no matter if those were withdrawn or not.
