@@ -1,3 +1,24 @@
+None of the below was necessary, as you discovered the docker installation for `graphql` looks after everything else:
+# [`graphql` Installation](https://github.com/input-output-hk/cardano-graphql)
+```
+git clone git@github.com:input-output-hk/cardano-graphql.git
+cd cardano-graphql
+```
+Build and Run via Docker Compose
+
+Builds @cardano-graphql/server and starts it along with cardano-node, cardano-db-sync-extended, postgresql, and hasura:
+```
+docker-compose up -d --build && docker-compose logs -f
+```
+information_source Omit the --build to use a pre-built image from Dockerhub (or locally cached from previous build)
+Check Cardano DB sync progress
+
+Use the GraphQL Playground in the browser at http://localhost:3100/graphql:
+```
+{ cardanoDbMeta { initialized syncPercentage }}
+```
+
+
 # Installation
 
 The cardano-db-sync node connects to a locally running cardano-node (ie one connected to other nodes in the Cardano network over the internet with TCP/IP) using a Unix domain socket, retrieves blocks and stores parts of each block in a local PostgreSQL database. The database does not store things like cryptographic signatures but does store enough information to follow the chain of blocks and look at the transactions within blocks.
