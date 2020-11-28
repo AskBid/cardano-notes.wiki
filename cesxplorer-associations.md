@@ -4,7 +4,7 @@ rewards will show you all the rewards ever gathered from a certain stake_address
 
 ### `delegations` turning into `activeStakes` mechanisms
 
-this query gets all the delegations that where activated/transacted/registered by `epochNo 232`
+this query gets all the delegations that where activated/transacted/registered in `epochNo 232`
 ```graphql
 { delegations(limit: 100, 
   where: {transaction: {
