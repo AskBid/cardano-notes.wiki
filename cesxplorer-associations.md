@@ -183,3 +183,27 @@ returns:
 ```
 
 ***
+
+<br>
+
+### `rewards`
+
+this gives the rewards that were earned during epoch 222 for pool *SWAN* `pool1cuxntl7ppq` which produce that block on epoch 222. Therefore the rewards are not related to when they are calculated or transacted but to when the block that earned them was produced.
+```graphql
+{ stakePools(where: 
+  {
+    id: {_eq: "pool1cuxntl7ppq6g9992cphc7t7xt6hghmevgu3u2d0tczps5hu6070"},
+    rewards: {earnedIn: {number: {_eq: 222}}}
+  })
+  {
+  id
+  rewardAddress
+  fixedCost
+  margin
+  pledge
+  rewards {
+    address
+    amount
+  }
+}}
+```
