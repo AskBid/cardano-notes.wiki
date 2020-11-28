@@ -1,1 +1,176 @@
 rewards will show you all the rewards ever gathered from a certain stake_address no matter if those were withdrawn or not.
+
+***
+
+this query gets all the delegations that where activated/transacted/registered by `epochNo 232`
+```graphql
+{ delegations(limit: 100, 
+  where: {transaction: {
+    block: {
+      epoch: {
+        number: {_eq: 232}
+      }
+    }
+  }}) {
+    transaction {
+      block {
+        epochNo
+      }
+    }
+  	address
+    stakePool {
+      id
+    }
+	} 
+}
+```
+one of the result is the following delegation:
+```graphql
+[..., 
+{
+  "address": "stake1u83qdzjm4xnde3mjlkq2m6x6nkcd393l9jgtyy8wep9etecfcu395",
+  "stakePool": {
+    "id": "pool1lurfk0k0wwx54hlg8a7zp3jtstu57u59aeq7aketl55hknmmtu0"
+  }
+}, 
+...]
+```
+this (`pool1lurfk0k0`) is Pool *TNTM*
+<br>
+let's now look up for that address `stake1u83qdz` as `activeStake` for the `epochNo 232`
+```graphql
+{ activeStake(where: {epochNo: {_eq: 232}, address: {_eq:"stake1u83qdzjm4xnde3mjlkq2m6x6nkcd393l9jgtyy8wep9etecfcu395"}}) {
+    address
+    amount
+    epochNo
+    registeredWith {
+      id
+    }
+  } 
+}
+```
+it will tell us that the current activeStake is wiht Pool `pool1kkfkdces` * 1PCT9*
+```graphql
+{
+  "data": {
+    "activeStake": [
+      {
+        "address": "stake1u83qdzjm4xnde3mjlkq2m6x6nkcd393l9jgtyy8wep9etecfcu395",
+        "amount": "51248910235",
+        "epochNo": 232,
+        "registeredWith": {
+          "id": "pool1kkfkdces5mdcyc9dn2hgg3463jggjvw3h89nejjarkz25uavaqu"
+        }
+      }
+    ]
+  }
+}
+```
+This confirms that the `epochNo` of the object `delegations` is when the delegation has been registered, but it will become active stake at `epochNo + 2`.
+
+A confirmation came when on pool.pm 1 day ago this was recorded
+```
+50,895 ₳
+stake1u83qdz
+1PCT9 → TNTM
+```
+same address ~same amount.
+it also tells us that pool.pm records livestakes moves and not activestake moves.
+
+<br>
+
+now if we select all delegations relative to our stake address `stake1u83qdz` we can see when this address delegated to Pool `pool1kkfkdces` * 1PCT9*
+```graphql
+{ delegations(limit: 100, 
+  where: {address: 
+    {_eq: "stake1u83qdzjm4xnde3mjlkq2m6x6nkcd393l9jgtyy8wep9etecfcu395"}}) {
+    transaction {
+      block {
+        epochNo
+      }
+    }
+  	address
+    stakePool {
+      id
+    }
+	} 
+}
+```
+
+which returned:
+```graphql
+[...,
+      {
+        "transaction": {
+          "block": {
+            "epochNo": 225
+          }
+        },
+        "address": "stake1u83qdzjm4xnde3mjlkq2m6x6nkcd393l9jgtyy8wep9etecfcu395",
+        "stakePool": {
+          "id": "pool1kkfkdces5mdcyc9dn2hgg3463jggjvw3h89nejjarkz25uavaqu"
+        }
+      },
+...]
+```
+now if we look at this stake address (`stake1u83qdz`)'s activeStake for `epochNo = 225 + 2` we should see it registered to `pool1kkfkdces` * 1PCT9*, while if we look to `epochNo = 232 + 1`, should be a different pool.
+```graphql
+{ activeStake(where: {epochNo: {_eq: 227}, address: {_eq:"stake1u83qdzjm4xnde3mjlkq2m6x6nkcd393l9jgtyy8wep9etecfcu395"}}) {
+    address
+    amount
+		epochNo
+  	registeredWith {
+      id
+    }
+	} 
+}
+```
+returns:
+```graphql
+{
+  "data": {
+    "activeStake": [
+      {
+        "address": "stake1u83qdzjm4xnde3mjlkq2m6x6nkcd393l9jgtyy8wep9etecfcu395",
+        "amount": "46102799548",
+        "epochNo": 227,
+        "registeredWith": {
+          "id": "pool1kkfkdces5mdcyc9dn2hgg3463jggjvw3h89nejjarkz25uavaqu"
+        }
+      }
+    ]
+  }
+}
+```
+<br>
+```graphql
+
+{ activeStake(where: {epochNo: {_eq: 226}, address: {_eq:"stake1u83qdzjm4xnde3mjlkq2m6x6nkcd393l9jgtyy8wep9etecfcu395"}}) {
+    address
+    amount
+		epochNo
+  	registeredWith {
+      id
+    }
+	} 
+}
+```
+returns:
+```graphql
+{
+  "data": {
+    "activeStake": [
+      {
+        "address": "stake1u83qdzjm4xnde3mjlkq2m6x6nkcd393l9jgtyy8wep9etecfcu395",
+        "amount": "46071272974",
+        "epochNo": 226,
+        "registeredWith": {
+          "id": "pool1ekhy5xsgjaq38em75vevk8df0k0rljju77tljw288ys5kumqce5"
+        }
+      }
+    ]
+  }
+}
+```
+
+***
