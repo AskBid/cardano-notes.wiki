@@ -2,7 +2,7 @@ rewards will show you all the rewards ever gathered from a certain stake_address
 
 ***
 
-# `delegations` turning into `activeStakes` mechanisms
+### `delegations` turning into `activeStakes` mechanisms
 
 this query gets all the delegations that where activated/transacted/registered by `epochNo 232`
 ```graphql
