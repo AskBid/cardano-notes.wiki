@@ -192,6 +192,7 @@ returns:
 ### `rewards`
 
 this gives the rewards that were earned during epoch 222 for pool *SWAN* `pool1cuxntl7ppq` which produce that block on epoch 222. Therefore the rewards are not related to when they are calculated or transacted but to when the block that earned them was produced.
+
 ```graphql
 { stakePools(where: 
   {
@@ -211,7 +212,8 @@ this gives the rewards that were earned during epoch 222 for pool *SWAN* `pool1c
 }}
 ```
 
-also important to notice that the `rewards` include the `rewards` address of the pool itself:
+also important to notice that the `rewards` include the `rewards` address of the pool itself, and that is actually the stakeaddress where the addresses of the pledge relates to.
+
 ```graphql
 {
   "data": {
