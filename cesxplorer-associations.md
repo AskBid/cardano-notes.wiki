@@ -210,3 +210,34 @@ this gives the rewards that were earned during epoch 222 for pool *SWAN* `pool1c
   }
 }}
 ```
+
+also important to notice that the `rewards` include the `rewards` address of the pool itself:
+```graphql
+{
+  "data": {
+    "stakePools": [
+      {
+        "id": "pool1cuxntl7ppq6g9992cphc7t7xt6hghmevgu3u2d0tczps5hu6070",
+        "rewardAddress": "stake1u92pkq5762duqfm2x5788nwp4fdmsu4cgkj2wggsudc8pqga4s95a",
+        "fixedCost": "340000000",
+        "margin": 0,
+        "pledge": "25100000000",
+        "rewards": [
+          {
+            "address": "stake1u92pkq5762duqfm2x5788nwp4fdmsu4cgkj2wggsudc8pqga4s95a",
+            "amount": "1413875585"
+          },
+          {
+            "address": "stake1u8yjxvsk4qhudlm92a84cwve746pkczf3h4879yvyhv0q2qdjgsr6",
+            "amount": "16716629"
+          },
+          {
+            "address": "stake1u8wwyhe6f2nsamlu88yjxr6g05tqz246lzldjg4z8z0c35qftkr70",
+            "amount": "351429"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
