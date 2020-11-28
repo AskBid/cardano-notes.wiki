@@ -2,6 +2,8 @@ rewards will show you all the rewards ever gathered from a certain stake_address
 
 ***
 
+# `delegations` turning into `activeStakes` mechanisms
+
 this query gets all the delegations that where activated/transacted/registered by `epochNo 232`
 ```graphql
 { delegations(limit: 100, 
@@ -142,7 +144,10 @@ returns:
   }
 }
 ```
+
 <br>
+
+`epochNo = 225 + 1`...
 ```graphql
 
 { activeStake(where: {epochNo: {_eq: 226}, address: {_eq:"stake1u83qdzjm4xnde3mjlkq2m6x6nkcd393l9jgtyy8wep9etecfcu395"}}) {
@@ -154,8 +159,11 @@ returns:
     }
 	} 
 }
+
 ```
-returns:
+
+...returns a different pool.
+
 ```graphql
 {
   "data": {
@@ -171,6 +179,7 @@ returns:
     ]
   }
 }
+
 ```
 
 ***
