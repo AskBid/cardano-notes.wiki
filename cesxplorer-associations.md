@@ -54,7 +54,7 @@ let's now look up for that address `stake1u83qdz` as `activeStake` for the `epoc
   } 
 }
 ```
-it will tell us that the current activeStake is wiht Pool `pool1kkfkdces` * 1PCT9*
+it will tell us that the current activeStake is wiht Pool `pool1kkfkdces` **1PCT9**
 ```graphql
 {
   "data": {
