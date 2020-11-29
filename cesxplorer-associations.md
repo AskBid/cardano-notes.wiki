@@ -243,3 +243,69 @@ also important to notice that the `rewards` include the `rewards` address of the
   }
 }
 ```
+
+`rewards_aggregate` can work related only to `epochNo` too.
+```graphql
+{ stakePools(where: 
+  {id: {_eq: "pool1cuxntl7ppq6g9992cphc7t7xt6hghmevgu3u2d0tczps5hu6070"},
+  rewards: {earnedIn: {number: {_eq: 222}}}
+  }
+){
+  id
+  rewardAddress
+  fixedCost
+  margin
+  pledge
+  rewards_aggregate {
+    aggregate {sum {amount}}
+  }
+}}
+```
+```graphql
+{
+  "data": {
+    "stakePools": [
+      {
+        "id": "pool1cuxntl7ppq6g9992cphc7t7xt6hghmevgu3u2d0tczps5hu6070",
+        "rewardAddress": "stake1u92pkq5762duqfm2x5788nwp4fdmsu4cgkj2wggsudc8pqga4s95a",
+        "fixedCost": "340000000",
+        "margin": 0,
+        "pledge": "25100000000",
+        "rewards_aggregate": {
+          "aggregate": {
+            "sum": {
+              "amount": "1430943643"
+            }
+          }
+        }
+      }
+    ]
+  }
+}
+```
+
+and now an epoch for which **SWAN** didn't have any rewards:
+```graphql
+{ stakePools(where: 
+  {id: {_eq: "pool1cuxntl7ppq6g9992cphc7t7xt6hghmevgu3u2d0tczps5hu6070"},
+  rewards: {earnedIn: {number: {_eq: 223}}}
+  }
+){
+  id
+  rewardAddress
+  fixedCost
+  margin
+  pledge
+  rewards_aggregate {
+    aggregate {sum {amount}}
+  }
+}}
+```
+empty:
+```graphql
+{
+  "data": {
+    "stakePools": []
+  }
+}
+```
