@@ -40,7 +40,7 @@ one of the result is the following delegation:
 }, 
 ...]
 ```
-this (`pool1lurfk0k0`) is Pool *TNTM*
+this (`pool1lurfk0k0`) is Pool **TNTM**
 <br>
 let's now look up for that address `stake1u83qdz` as `activeStake` for the `epochNo 232`
 ```graphql
@@ -84,7 +84,7 @@ it also tells us that pool.pm records livestakes moves and not activestake moves
 
 <br>
 
-now if we select all delegations relative to our stake address `stake1u83qdz` we can see when this address delegated to Pool `pool1kkfkdces` * 1PCT9*
+now if we select all delegations relative to our stake address `stake1u83qdz` we can see when this address delegated to Pool `pool1kkfkdces` **1PCT9**
 ```graphql
 { delegations(limit: 100, 
   where: {address: 
@@ -118,7 +118,7 @@ which returned:
       },
 ...]
 ```
-now if we look at this stake address (`stake1u83qdz`)'s activeStake for `epochNo = 225 + 2` we should see it registered to `pool1kkfkdces` * 1PCT9*, while if we look to `epochNo = 232 + 1`, should be a different pool.
+now if we look at this stake address (`stake1u83qdz`)'s activeStake for `epochNo = 225 + 2` we should see it registered to `pool1kkfkdces` **1PCT9**, while if we look to `epochNo = 232 + 1`, should be a different pool.
 ```graphql
 { activeStake(where: {epochNo: {_eq: 227}, address: {_eq:"stake1u83qdzjm4xnde3mjlkq2m6x6nkcd393l9jgtyy8wep9etecfcu395"}}) {
     address
@@ -191,7 +191,7 @@ returns:
 
 ### `rewards`
 
-this gives the rewards that were earned during epoch 222 for pool *SWAN* `pool1cuxntl7ppq` which produce that block on epoch 222. Therefore the rewards are not related to when they are calculated or transacted but to when the block that earned them was produced.
+this gives the rewards that were earned during epoch 222 for pool **SWAN** `pool1cuxntl7ppq` which produce that block on epoch 222. Therefore the rewards are not related to when they are calculated or transacted but to when the block that earned them was produced.
 
 ```graphql
 { stakePools(where: 
