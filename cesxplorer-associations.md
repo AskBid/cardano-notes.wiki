@@ -309,3 +309,43 @@ empty:
   }
 }
 ```
+
+<br>
+
+here we query for all the rewards taken in each epoch from that stake address. Then we ask what stakepool was active for that stake in that epoch, but the attributes of the Pool won't be related to that epochNo, will just be giving the current details of that stakePool.
+here for instance we look at all the rewards for one of my addresses that staked for **SWAN** during the epochNo 222 when SWAN got 1 block. The pledge was back then around 300k, yet the pool pledge for that rewards shows the current pledge (EpochNo 232) of 25k.
+```graphql
+{
+  rewards(where: 
+    {address: {_eq: "stake1u8yjxvsk4qhudlm92a84cwve746pkczf3h4879yvyhv0q2qdjgsr6"}}){
+    address
+		earnedIn {
+      number
+    }
+    amount
+    stakePool {
+      id
+      pledge
+    }
+  }
+}
+
+```
+returns:
+```graphql
+{
+  "data": {
+    "rewards": [
+      {
+        "address": "stake1u8yjxvsk4qhudlm92a84cwve746pkczf3h4879yvyhv0q2qdjgsr6",
+        "earnedIn": {
+          "number": 222
+        },
+        "amount": "16716629",
+        "stakePool": {
+          "id": "pool1cuxntl7ppq6g9992cphc7t7xt6hghmevgu3u2d0tczps5hu6070",
+          "pledge": "25100000000"
+        }
+      },
+...]}}
+```
