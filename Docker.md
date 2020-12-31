@@ -7,6 +7,13 @@ EXPOSE 5432:5432
 where `<host_port>:<container_port>` host as in the computer that is hosting the docker instance I think.
 After this you simply restarted the instance and connected to the postgres database in the docker instance as in [this article of yours](https://github.com/AskBid/cardano-notes/wiki/postgress#connect-to-external-server).
 
+You will have to use a Username, a Password and a Database Name. You found this information (and also edited them) in those files:
+```
+config/secrets/postgres_db
+config/secrets/postgres_password
+config/secrets/postgres_user
+```
+
 ## Introduction to Docker
 
 Docker creates isolated environments on the same machine, creating an high level of virtualization through containers.
