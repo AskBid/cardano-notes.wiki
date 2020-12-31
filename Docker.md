@@ -1,3 +1,12 @@
+### How you connected to graphql postgres:
+Apparently docker instances have files to configure the docker environment.
+in particular cardano-graphql has a `Dockerfile` (repo root directory) in which I added a line as:
+```
+EXPOSE 5432:5432
+```
+where `<host_port>:<container_port>` host as in the computer that is hosting the docker instance I think.
+After this you simply restarted the instance and connected to the postgres database in the docker instance as in [this article of yours](https://github.com/AskBid/cardano-notes/wiki/postgress#connect-to-external-server).
+
 ## Introduction to Docker
 
 Docker creates isolated environments on the same machine, creating an high level of virtualization through containers.
