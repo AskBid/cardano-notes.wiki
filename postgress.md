@@ -1,3 +1,14 @@
+### Connect to External Server
+To connect to an external postgres server which has an open 5432 port do as follows:
+```
+psql -U postgres -h 81.149.31.222 -p 5432 postgres 
+``` 
+where after -U there is the user, and the latest postgres is the database name.
+You will be asked for a password after.
+
+***
+
+
 to allow postgress server access:
 ```
 $ sudo -u postgres psql
