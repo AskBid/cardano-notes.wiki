@@ -1,0 +1,1 @@
+remember that when running gLiveView it reads into the `env` file present in `/scripts`. Changing the variable `CNODE_PORT` in there will change the node shown from gLiveView. Remember to set also the right socket path variable (`$ socket` and `$socket1` if on Dell tower set `$CARDANO_NODE_SOCKET_PATH` otherwise). 
