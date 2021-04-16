@@ -4,6 +4,7 @@ after installation you can access psql by:
 sudo -u postgres psql postgres
 ```
 > first is user second database
+
 then you need to create a psql user that has same name of the Ubuntu user you will use postgres from.
 password is optional
 ```
