@@ -1,3 +1,19 @@
+### Installation
+after installation you can access psql by:
+```
+sudo -u postgres psql postgres
+```
+> first is user second database
+then you need to create a psql user that has same name of the Ubuntu user you will use postgres from.
+password is optional
+```
+CREATE ROLE sergio WITH LOGIN PASSWORD 'some-password.';
+```
+then you'll need to create a database with same name as user
+```
+CREATE DATABASE sergio WITH OWNER sergio;
+```
+
 ### Connect to External Server
 To connect to an external postgres server which has an open 5432 port do as follows:
 ```
