@@ -17,7 +17,7 @@ CREATE DATABASE sergio WITH OWNER sergio;
 
 ### Connect to External Server
 To connect to an external postgres server which has an open 5432 port do as follows:
-[this is how you free postgress to listen to all addresses not just local](https://rimsovankiry.medium.com/enable-remote-access-to-postgresql-ccb6c5199a47)
+[this is how you free postgress to listen to all addresses not just local](https://rimsovankiry.medium.com/enable-remote-access-to-postgresql-ccb6c5199a47) keep in mind that user maybe able to enter `psql` with no password on the local machine. but to access with same user from outside you need to set a password which can be different from that of the unix user password.
 ```
 psql -U postgres -h 8x.1xx.xx.xx2 -p 5432 postgres 
 ``` 
