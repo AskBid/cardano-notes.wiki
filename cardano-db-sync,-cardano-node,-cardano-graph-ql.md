@@ -1,3 +1,9 @@
+## [`systemd` service ](https://github.com/AskBid/unix_notes/wiki/servicemd)
+to see how to set up `cardano-db-sync` with `systemd` service 
+
+
+----
+
 None of the below was necessary, as you discovered the docker installation for `graphql` looks after everything else:
 # [`graphql` Installation](https://github.com/input-output-hk/cardano-graphql)
 ```
