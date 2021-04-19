@@ -26,3 +26,15 @@ cncli leaderlog --pool-id c70d35ffc108348294aac06f8f2fc65eae8bef2c4723c535ebc083
 ```
 
 werdly enough with ledger state did not work if you remove that flag and add `--db cncli.db` it worked
+
+```
+cncli leaderlog /
+--pool-id c70d35ffc108348294aac06f8f2fc65eae8bef2c4723c535ebc0830a /
+--pool-vrf-skey /opt/cardano/cnode/cardano-leader-logs/vrf.skey /
+--byron-genesis /opt/cardano/cnode/files/byron-genesis.json /
+--shelley-genesis /opt/cardano/cnode/files/genesis.json /
+--ledger-set 260 /
+--tz 'Europe/London' /
+--db cncli.db
+```
+```
