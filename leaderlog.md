@@ -16,9 +16,9 @@ cd cardano-leader-logs/
 folder where `cncli.db` is located and written from previous commands.
 write ledger state
 ```
-cardano-cli query ledger-state --mainnet > /tmp/ledger-state-227.json
+cardano-cli query ledger-state --mainnet --out-file ledgerstate-260.json
 ```
 
 ```
-cncli leaderlog --pool-id c70d35ffc108348294aac06f8f2fc65eae8bef2c4723c535ebc0830a --pool-vrf-skey /opt/cardano/cnode/cardano-leader-logs/vrf.skey --byron-genesis /opt/cardano/cnode/files/byron-genesis.json --shelley-genesis /opt/cardano/cnode/files/genesis.json --ledger-state /tmp/ledger-state-227.json --ledger-set current
+cncli leaderlog --pool-id c70d35ffc108348294aac06f8f2fc65eae8bef2c4723c535ebc0830a --pool-vrf-skey /opt/cardano/cnode/cardano-leader-logs/vrf.skey --byron-genesis /opt/cardano/cnode/files/byron-genesis.json --shelley-genesis /opt/cardano/cnode/files/genesis.json --ledger-state ./ledgerstate-260.json --ledger-set current
 ```
