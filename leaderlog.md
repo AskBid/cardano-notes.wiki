@@ -1,3 +1,5 @@
+[cncli repo](https://github.com/AndrewWestberg/cncli/blob/develop/INSTALL.md)
+
 ```
 curl -sLJ https://github.com/AndrewWestberg/cncli/releases/download/v2.0.3/cncli-2.0.3-x86_64-unknown-linux-gnu.tar.gz -o /tmp/cncli-2.0.3-x86_64-unknown-linux-gnu.tar.gz
 
@@ -22,3 +24,5 @@ cardano-cli query ledger-state --mainnet --out-file ledgerstate-260.json
 ```
 cncli leaderlog --pool-id c70d35ffc108348294aac06f8f2fc65eae8bef2c4723c535ebc0830a --pool-vrf-skey /opt/cardano/cnode/cardano-leader-logs/vrf.skey --byron-genesis /opt/cardano/cnode/files/byron-genesis.json --shelley-genesis /opt/cardano/cnode/files/genesis.json --ledger-state ./ledgerstate-260.json --ledger-set current
 ```
+
+werdly enough with ledger state did not work if you remove that flag and add `--db cncli.db` it worked
