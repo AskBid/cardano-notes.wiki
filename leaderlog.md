@@ -5,6 +5,8 @@ curl -sLJ https://github.com/AndrewWestberg/cncli/releases/download/v2.0.3/cncli
 
 tar xzvf /tmp/cncli-2.0.3-x86_64-unknown-linux-gnu.tar.gz -C /usr/local/bin/
 
+cd cardano-leader-logs/
+
 socket
 
 cncli sync --host 127.0.0.1 --port 8088
