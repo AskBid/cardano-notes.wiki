@@ -1,8 +1,23 @@
+## Disk Space and Nix
+
+after you installed cardano node and db-sync few times remove and isntall again, your hard drive got completely filled with space.
+You later understood was nix-store taking up all that space.
+You investigated the issue thanks to [those commans/tools](https://github.com/AskBid/unix_notes/wiki/Disk-Space)
+then you cleaned up the nix store by simply running
+```
+nix-store --gc
+```
+which probably needs to be run every sometime??
+
+----
+
 ## [`systemd` service ](https://github.com/AskBid/unix_notes/wiki/servicemd)
 to see how to set up `cardano-db-sync` with `systemd` service 
 
 
 ----
+-----
+-----
 
 None of the below was necessary, as you discovered the docker installation for `graphql` looks after everything else:
 ### [`graphql` Installation](https://github.com/input-output-hk/cardano-graphql)
