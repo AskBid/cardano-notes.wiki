@@ -1,3 +1,22 @@
+to get leaderlog of next epoch, you need to use the [scripts](https://github.com/AndrewWestberg/cncli/blob/develop/INSTALL.md#helper-scripts)
+```
+$ ./cncli-leaderlog.sh next UTC
+```
+it is though unlikely that is good to go, you'll have to edit it to match all of your file and paths
+```
+$ subl ./cncli-leaderlog.sh
+```
+at line `32` indicates where thefile will save the results.
+in this case I have already edited:
+```
+getLeader > /opt/cardano/cnode/cardano-leader-logs/leaderlog.json
+```
+read the blocks you got next epoch:
+```
+$ cat /opt/cardano/cnode/cardano-leader-logs/leaderlog.json
+```
+------
+
 [cncli repo](https://github.com/AndrewWestberg/cncli/blob/develop/INSTALL.md)
 
 ```
