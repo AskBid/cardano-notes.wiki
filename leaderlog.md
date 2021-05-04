@@ -1,3 +1,4 @@
+you need to sync the DB first, see below
 to get leaderlog of next epoch, you need to use the [scripts](https://github.com/AndrewWestberg/cncli/blob/develop/INSTALL.md#helper-scripts)
 ```
 $ ./cncli-leaderlog.sh next UTC
