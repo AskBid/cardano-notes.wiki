@@ -1,5 +1,7 @@
 this is what worked in the end:
 ```
+$ cncli sync --host 127.0.0.1 --port 8081
+
 $ ledger-state
 
 $ cncli leaderlog --ledger-set next --ledger-state ~/ledger.json --byron-genesis /opt/cardano/cnode/files/byron-genesis.json --pool-id c70d35ffc108348294aac06f8f2fc65eae8bef2c4723c535ebc0830a --shelley-genesis /opt/cardano/cnode/files/genesis.json --db /opt/cardano/cnode/cardano-leader-logs/cncli.db --tz UTC --pool-vrf-skey /opt/cardano/cnode/cardano-leader-logs/vrf.skey
