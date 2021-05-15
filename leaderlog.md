@@ -1,3 +1,10 @@
+this is what worked in the end:
+```
+$ ledger-state
+
+$ cncli leaderlog --ledger-set next --ledger-state ~/ledger.json --byron-genesis /opt/cardano/cnode/files/byron-genesis.json --pool-id c70d35ffc108348294aac06f8f2fc65eae8bef2c4723c535ebc0830a --shelley-genesis /opt/cardano/cnode/files/genesis.json --db /opt/cardano/cnode/cardano-leader-logs/cncli.db --tz UTC --pool-vrf-skey /opt/cardano/cnode/cardano-leader-logs/vrf.skey
+```
+----------------
 you need to sync the DB first, see below
 to get leaderlog of next epoch, you need to use the [scripts](https://github.com/AndrewWestberg/cncli/blob/develop/INSTALL.md#helper-scripts)
 ```
