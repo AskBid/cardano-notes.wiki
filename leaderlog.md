@@ -1,5 +1,6 @@
 this is what worked in the end:
 ```
+$ cd /opt/cardano/cnode/cardano-leader-logs
 $ cncli sync --host 127.0.0.1 --port 8081
 
 $ ledger-state
